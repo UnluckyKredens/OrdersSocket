@@ -1,0 +1,12 @@
+<Solution>
+  <Project Path="Orders.Messages/Orders.Messages.csproj" />
+  <Project Path="OrdersBook.Domain/OrdersBook.Domain.csproj" />
+  <Project Path="OrdersBook/OrdersBook.csproj">
+    <BuildDependency Project="Orders.Messages/Orders.Messages.csproj" />
+    <BuildDependency Project="OrdersBook.Domain/OrdersBook.Domain.csproj" />
+  </Project>
+  <Project Path="OrdersNotifications/OrdersNotifications.csproj">
+    <BuildDependency Project="Orders.Messages/Orders.Messages.csproj" />
+    <BuildDependency Project="OrdersBook.Domain/OrdersBook.Domain.csproj" />
+  </Project>
+</Solution>

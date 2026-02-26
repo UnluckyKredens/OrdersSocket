@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>SignalR test</title>
+</head>
+<body>
+  <h3>SignalR</h3>
+  <pre id="log"></pre>
+
+  <script src="https://cdn.jsdelivr.net/npm/@microsoft/signalr@8.0.0/dist/browser/signalr.min.js"></script>
+  <script>
+    const log = (x) => document.getElementById("log").textContent += x + "\n";
+
+    const connection = new signalR.HubConnectionBuilder()
+      .withUrl("https://localhost:7107/hubs/orders/") // dopasuj port
+      .withAutomaticReconnect()
+      .build();
+
+    connection.on("OrderCreated", (order) => {
+      log("OrderCreated: " + JSON.stringify(order));
+      console.log(order)
+    });
+
+    (async () => {
+      await connection.start();
+      log("Connected");
+      console.log("Connected")
+    })();
+  </script>
+</body>
+</html>
